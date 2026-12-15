@@ -1,0 +1,20 @@
+Word Adventure Voice Engine
+V2.9.2 / V3.0 Integration
+2026-12-15
+
+Vosk Browser 0.0.8
+Author: Ciaran O'Reilly
+License: Apache-2.0
+https://github.com/ccoreilly/vosk-browser
+
+Vosk Small English Model 0.15
+Copyright 2020 Alpha Cephei Inc
+License: Apache-2.0
+https://alphacephei.com/vosk/models
+
+UUID 9.0.0
+License: MIT
+https://github.com/uuidjs/uuid
+
+See the licenses directory for license texts
+and upstream copyright information.
