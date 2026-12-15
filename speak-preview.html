@@ -1,9 +1,6 @@
 <!-- Word Adventure V3.0 Preview 2 | 2026-12-15 | speak-preview.html -->
-
 <!doctype html>
-
 <!-- Word Adventure Voice Engine V2.9.4 | SP-12J2 | 2026-12-15 | independent local capture diagnostic -->
-
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice Engine V2.9.4</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#23364a;font:16px system-ui;padding:16px}main{max-width:1100px;margin:auto}section{background:white;border:1px solid #dce3eb;border-radius:12px;padding:16px;margin:12px 0}h1,h2{margin:0 0 12px}h2{font-size:18px}button,input,select{font:inherit;min-height:44px;padding:8px 14px;border:1px solid #b9c9db;border-radius:8px;background:white;color:#245b91}button:disabled{opacity:.5}button.primary{background:#286cac;color:white}progress{width:100%;accent-color:#359468}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:12px;font:13px monospace}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#state{font-size:22px;font-weight:600}#segments{display:flex;gap:8px;flex-wrap:wrap}.group{display:inline-flex;gap:6px;flex-wrap:wrap}.seg.preview{background:#fff4df;border-color:#d5ae65;color:#956411}.seg.unknown{background:#fff4df;border-color:#d5ae65}.seg{padding:10px;border:1px solid #a9c5e1;border-radius:8px;background:#edf5ff}small{color:#556575}.keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:8px 0}.keys button{padding:4px;min-height:44px}.choice{min-width:42px;padding:6px}.choice.selected{outline:2px solid #286cac;background:#dbeafe}.notice{color:#895c18} [hidden]{display:none!important} @media(max-width:700px){body{padding:8px}section{padding:12px;margin:8px 0}h1{font-size:21px}.keys{grid-template-columns:repeat(7,minmax(0,1fr))}#answer{min-width:0;max-width:100%}}@media(pointer:coarse){button,input,select{font-size:16px;touch-action:manipulation}.choice{min-width:44px;min-height:44px}}</style><style>main[hidden],main>small,section:last-of-type,section:first-of-type p,#offlinePrepare,#offlineState,#stats,section:nth-of-type(2) label{display:none!important}main{max-width:660px}h1{font-size:23px}h2{font-size:17px}button{min-height:44px}#back{float:right}#connection{font-size:14px;color:#235681}section{padding:12px;margin:10px auto}#answer{max-width:100%}</style><button id="back">Back</button><p id="connection">Connecting…</p><main hidden><h1>Speak · V3.0 Preview 2</h1><small>SP-12J2 — Independent capture / speech activity diagnostic. Vosk local recognition experiment. Live preview + safe Done flush + answer review; no automatic scoring.</small><section><h2>Local model · V2.9.4</h2><p id="device" role="status"></p><button id="load">Load model</button> <span id="modelState">Not loaded</span> <button id="offlinePrepare" disabled>Prepare offline</button> <span id="offlineState" role="status">Checking cache…</span><p><small>Local assets required: vosk.js and model.tar.gz. No cloud fallback. Model preloads automatically. Prepare offline saves the page, engine and model on this device; verify offline reload separately. Safari may evict cached files. For iPad use a trusted HTTPS address on the same private Wi-Fi.</small></p></section><section><h2>1. Tap Start and say each letter. Tap Done when finished.</h2><div class="row"><button id="start" class="primary" disabled>Start listening</button><button id="done" disabled>Done</button><button id="cancel" disabled>Stop & reset</button><label>Recognition mode <select id="mode"><option value="hybrid" selected>Smart Hybrid (provisional repeats)</option><option value="acoustic">Acoustic context lab (same PCM)</option><option value="lab">Audio comparison lab (same PCM)</option><option value="live">Live A–Z + unknown</option><option value="grammar">Segment only (V1.7)</option><option value="general">General (V1.5)</option><option value="compare">Compare both</option></select></label><label>Detection threshold <input id="threshold" type="number" min="0.002" max="0.2" step="0.002" value="0.018" style="width:95px"></label><label><input type="checkbox" id="adaptive" checked> Adaptive</label></div><p id="state">Ready to start</p><progress id="meter" max="100" value="0"></progress><p id="stats">No audio yet</p><small>Keep the page visible. Say A, wait 10 seconds, say P, wait 30 seconds, then say P L E. Spell naturally, slowly or quickly. Try a group of letters without a pause. Try A–Z, then non-letter sounds. Smart Hybrid uses 100 ms padding, retries unknown slices with 200 ms, and compares additional shallow valleys when available. V2.9.4 also checks up to two local boundaries with two padding settings; uncertain additions remain manual candidates. Ordinary speech warning is experimental; no letters are automatically deleted. Context lab compares three decoders, original slices, silence padding (100/200/300 ms per side), and 35 ms boundary variations; diagnostic only, no automatic replacement. Long segments use original slices only. Times are relative to buffered PCM, not microphone onset. Try O O, O O O, B O K, B O O K with natural pauses.</small></section><section><h2>2. Check your letters</h2><div id="segments"></div><div id="live" class="row" aria-live="polite"></div><small>Amber live preview may change; only finalized segments are retained. Smart Hybrid may show independently decoded repeated letters in amber after a speech segment ends. Confirm or restore the original; no automatic scoring. Choose a candidate only if it matches what you said.</small><div class="row"><button id="edit" disabled>Edit letters</button><input id="answer" aria-label="Confirmed spelling" placeholder="Review spelling" disabled><button id="confirm" disabled>Use letters</button></div><div id="keyboard" hidden><div id="choices" class="row"></div><div id="keys" class="keys"></div><div class="row"><button id="insert">Insert letter</button><button id="delete">Delete letter</button><button id="restore">Restore heard letters</button><button id="repeatLetter" class="primary">Say selected letter again</button></div></div><div id="retryChoice" class="row" hidden></div><div id="alternatives" class="row"></div><p id="uncertain" class="notice"></p><p id="review"><small>Review the letters before using this result. A word or background noise may still be mistaken for a letter.</small></p><p><small>One tile per recognized letter; ? means unknown. Amber in Compare mode means the two decoders disagree. All results require review; no automatic scoring. Audio stays in memory, not saved or uploaded.</small></p></section><section><h2>3. Diagnostic report</h2><div class="row"><button id="copy">Copy report</button><button id="clear">Clear report</button></div><pre id="log"></pre></section></main><script src="vosk.js"></script><script>
 'use strict';
@@ -26,116 +23,115 @@ function feedPreview(x,pcm){if(!x.preview)return;try{const buf=new AudioBuffer({
 let loadingModel = false;
 
 async function loadModel() {
-if (model || active || loadingModel) return;
+    if (model || active || loadingModel) return;
 
-loadingModel = true;
-$('load').disabled = true;
-$('start').disabled = true;
+    loadingModel = true;
+    $('load').disabled = true;
+    $('start').disabled = true;
 
-const t = performance.now();
-const url = new URL(
-    './model.tar.gz',
-    document.baseURI
-).href;
+    const t = performance.now();
+    const url = new URL(
+        './model.tar.gz',
+        document.baseURI
+    ).href;
 
-let timer = null;
-let ticker = null;
-let candidate = null;
+    let timer = null;
+    let ticker = null;
+    let candidate = null;
 
-try {
-    $('modelState').textContent =
-        'Initializing model...';
+    try {
+        $('modelState').textContent =
+            'Initializing model...';
 
-    log('Model URL | ' + url);
+        log('Model URL | ' + url);
 
-    if (!window.Vosk ||
-        typeof Vosk.Model !== 'function') {
-        throw Error('Vosk Model API missing');
-    }
-
-    candidate = new Vosk.Model(url);
-
-    const ready = new Promise((resolve, reject) => {
-        candidate.on('load', function(m) {
-            if (m.result) {
-                resolve(candidate);
-            } else {
-                reject(Error('Model load rejected'));
-            }
-        });
-
-        candidate.on('error', function(m) {
-            reject(Error(m.error || 'Worker error'));
-        });
-
-        if (candidate.worker &&
-            candidate.worker.addEventListener) {
-
-            candidate.worker.addEventListener(
-                'error',
-                function(e) {
-                    reject(Error(
-                        e.message ||
-                        'Worker initialization error'
-                    ));
-                }
-            );
-
-            candidate.worker.addEventListener(
-                'messageerror',
-                function() {
-                    reject(Error('Worker message error'));
-                }
-            );
+        if (!window.Vosk ||
+            typeof Vosk.Model !== 'function') {
+            throw Error('Vosk Model API missing');
         }
 
-        timer = setTimeout(function() {
-            reject(Error(
-                'Model initialization timed out after 120 seconds'
-            ));
-        }, 120000);
-    });
+        candidate = new Vosk.Model(url);
 
-    ticker = setInterval(function() {
+        const ready = new Promise((resolve, reject) => {
+            candidate.on('load', function(m) {
+                if (m.result) {
+                    resolve(candidate);
+                } else {
+                    reject(Error('Model load rejected'));
+                }
+            });
+
+            candidate.on('error', function(m) {
+                reject(Error(m.error || 'Worker error'));
+            });
+
+            if (candidate.worker &&
+                candidate.worker.addEventListener) {
+
+                candidate.worker.addEventListener(
+                    'error',
+                    function(e) {
+                        reject(Error(
+                            e.message ||
+                            'Worker initialization error'
+                        ));
+                    }
+                );
+
+                candidate.worker.addEventListener(
+                    'messageerror',
+                    function() {
+                        reject(Error('Worker message error'));
+                    }
+                );
+            }
+
+            timer = setTimeout(function() {
+                reject(Error(
+                    'Model initialization timed out after 120 seconds'
+                ));
+            }, 120000);
+        });
+
+        ticker = setInterval(function() {
+            $('modelState').textContent =
+                'Initializing model... ' +
+                Math.floor(
+                    (performance.now() - t) / 1000
+                ) + 's';
+        }, 1000);
+
+        model = await ready;
+
+        $('modelState').textContent = 'Model ready';
+        $('start').disabled = false;
+
+        log('Model ready | ' +
+            Math.round(performance.now() - t) + ' ms');
+
+    } catch (e) {
+
+        if (candidate &&
+            candidate.worker &&
+            typeof candidate.worker.terminate === 'function') {
+            candidate.worker.terminate();
+        }
+
+        model = null;
+
         $('modelState').textContent =
-            'Initializing model... ' +
-            Math.floor(
-                (performance.now() - t) / 1000
-            ) + 's';
-    }, 1000);
+            'Load failed - tap Load model to retry';
 
-    model = await ready;
+        log('Model load error | ' + String(e));
 
-    $('modelState').textContent = 'Model ready';
-    $('start').disabled = false;
+    } finally {
 
-    log('Model ready | ' +
-        Math.round(performance.now() - t) + ' ms');
+        clearTimeout(timer);
+        clearInterval(ticker);
 
-} catch (e) {
-
-    if (candidate &&
-        candidate.worker &&
-        typeof candidate.worker.terminate === 'function') {
-        candidate.worker.terminate();
+        loadingModel = false;
+        $('load').disabled = !!model;
     }
-
-    model = null;
-
-    $('modelState').textContent =
-        'Load failed - tap Load model to retry';
-
-    log('Model load error | ' + String(e));
-
-} finally {
-
-    clearTimeout(timer);
-    clearInterval(ticker);
-
-    loadingModel = false;
-    $('load').disabled = !!model;
-}
-
 }
 
 $('load').onclick=loadModel;
@@ -143,53 +139,53 @@ function decode(m,rate,restricted,customGrammar){return new Promise((resolve,rej
 const narrowGrammar=JSON.stringify(['ay','bee','see','dee','ee','ef','gee','aitch','eye','jay','kay','ell','em','en','oh','pee','queue','are','ess','tee','you','vee','double u','ex','why','zee','zed','[unk]']);
 // Experimental energy-valley segmentation. No expected spelling or letter-count input.
 function acousticCuts(pcm,rate,relaxed=false){
-const hop=Math.max(1,Math.round(rate*.01)), env=[];
-for(let i=0;i<pcm.length;i+=hop){let sum=0;const n=Math.min(hop,pcm.length-i);for(let j=0;j<n;j++)sum+=pcm[i+j]pcm[i+j];env.push(Math.sqrt(sum/n));}
-const smooth=env.map((v,i)=>(v+(env[i-1]||v)+(env[i+1]||v))/3);
-const peak=smooth.reduce((a,b)=>Math.max(a,b),0);if(peak<.001)return {cuts:[],peak,env:smooth,hop};
-const candidates=[];let i=10;
-while(i<smooth.length-10){const a=i;if(smooth[i]>peak(relaxed ? .46:.32)){i++;continue;}while(i<smooth.length-10&&smooth[i]<=peak*(relaxed ? .46:.32))i++;
-const b=i;if(b-a<2)continue;const left=Math.max(...smooth.slice(Math.max(0,a-12),a));const right=Math.max(...smooth.slice(b,b+12));
-if(left<peak*.18||right<peak*.18)continue;let low=a;for(let j=a;j<b;j++)if(smooth[j]<smooth[low])low=j;
-const ratio=smooth[low]/Math.min(left,right);if(ratio<=(relaxed ? .55:.40))candidates.push({sample:lowhop,ratio});
-}
-const cuts=[];for(const c of candidates.sort((a,b)=>a.ratio-b.ratio)){if(cuts.length>=12)break;if(c.sample<rate.14||pcm.length-c.sample<rate*.14||cuts.some(x=>Math.abs(x.sample-c.sample)<rate*.14))continue;cuts.push(c);}
-cuts.sort((a,b)=>a.sample-b.sample);return {cuts,peak,env:smooth,hop};
+ const hop=Math.max(1,Math.round(rate*.01)), env=[];
+ for(let i=0;i<pcm.length;i+=hop){let sum=0;const n=Math.min(hop,pcm.length-i);for(let j=0;j<n;j++)sum+=pcm[i+j]*pcm[i+j];env.push(Math.sqrt(sum/n));}
+ const smooth=env.map((v,i)=>(v+(env[i-1]||v)+(env[i+1]||v))/3);
+ const peak=smooth.reduce((a,b)=>Math.max(a,b),0);if(peak<.001)return {cuts:[],peak,env:smooth,hop};
+ const candidates=[];let i=10;
+ while(i<smooth.length-10){const a=i;if(smooth[i]>peak*(relaxed ? .46:.32)){i++;continue;}while(i<smooth.length-10&&smooth[i]<=peak*(relaxed ? .46:.32))i++;
+ const b=i;if(b-a<2)continue;const left=Math.max(...smooth.slice(Math.max(0,a-12),a));const right=Math.max(...smooth.slice(b,b+12));
+ if(left<peak*.18||right<peak*.18)continue;let low=a;for(let j=a;j<b;j++)if(smooth[j]<smooth[low])low=j;
+ const ratio=smooth[low]/Math.min(left,right);if(ratio<=(relaxed ? .55:.40))candidates.push({sample:low*hop,ratio});
+ }
+ const cuts=[];for(const c of candidates.sort((a,b)=>a.ratio-b.ratio)){if(cuts.length>=12)break;if(c.sample<rate*.14||pcm.length-c.sample<rate*.14||cuts.some(x=>Math.abs(x.sample-c.sample)<rate*.14))continue;cuts.push(c);}
+ cuts.sort((a,b)=>a.sample-b.sample);return {cuts,peak,env:smooth,hop};
 }
 // Context experiments only: never modify original PCM or infer missing letters.
 function paddedSlice(pcm,rate,start,end,padMs){
-const a=Math.max(0,Math.min(pcm.length,Math.round(start))),b=Math.max(a,Math.min(pcm.length,Math.round(end)));
-const pad=Math.round(ratepadMs/1000),out=new Float32Array(b-a+2pad);out.set(pcm.subarray(a,b),pad);return out;
+ const a=Math.max(0,Math.min(pcm.length,Math.round(start))),b=Math.max(a,Math.min(pcm.length,Math.round(end)));
+ const pad=Math.round(rate*padMs/1000),out=new Float32Array(b-a+2*pad);out.set(pcm.subarray(a,b),pad);return out;
 }
 function contextVariants(pcm,rate,start,end){
-const shift=Math.round(rate*.035);
-return [100,200,300].map(ms=>({name:'pad'+ms,pcm:paddedSlice(pcm,rate,start,end,ms)})).concat([
-{name:'expand35-pad200',pcm:paddedSlice(pcm,rate,start-shift,end+shift,200)},
-{name:'shiftLeft35-pad200',pcm:paddedSlice(pcm,rate,start-shift,end-shift,200)},
-{name:'shiftRight35-pad200',pcm:paddedSlice(pcm,rate,start+shift,end+shift,200)}]);
+ const shift=Math.round(rate*.035);
+ return [100,200,300].map(ms=>({name:'pad'+ms,pcm:paddedSlice(pcm,rate,start,end,ms)})).concat([
+ {name:'expand35-pad200',pcm:paddedSlice(pcm,rate,start-shift,end+shift,200)},
+ {name:'shiftLeft35-pad200',pcm:paddedSlice(pcm,rate,start-shift,end-shift,200)},
+ {name:'shiftRight35-pad200',pcm:paddedSlice(pcm,rate,start+shift,end+shift,200)}]);
 }
 async function acousticLab(m,rate,g){
-const a=acousticCuts(m.pcm,rate);log('Acoustic #'+m.id+' | peak='+a.peak.toFixed(4)+' | candidates='+a.cuts.map(c=>(c.sample/rate).toFixed(3)+'s ratio='+c.ratio.toFixed(2)).join(', ')+' | PCM-relative time');
-log('Acoustic RMS #'+m.id+' | 10ms frames (downsampled 50ms max): '+a.env.filter((v,i)=>i%5===0).map((v,i)=>Math.max(...a.env.slice(i5,i5+5)).toFixed(3)).join(' '));
-if(!a.cuts.length){log('Acoustic #'+m.id+' | no reliable valley candidate; no split attempted');return;}
-const bounds=[0,...a.cuts.map(c=>c.sample),m.pcm.length], results=[], byVariant={};
-// Limit additional work on long alphabet sequences; do not silently skip diagnostics.
-const fullExperiment=bounds.length-1<=8;
-if(!fullExperiment)log('Context lab #'+m.id+' | long segment: original slices only (maximum 8 slices for context variants)');
-for(let i=0;i<bounds.length-1;i++){
-if(g!==generation)return;
-const pcm=m.pcm.slice(bounds[i],bounds[i+1]);let base='?';
-try{const raw=await decode({pcm},rate,true);if(g!==generation)return;base=raw.trim()?letters(raw).join(''):'?';log('Acoustic slice #'+m.id+'.'+(i+1)+' | '+(bounds[i]/rate).toFixed(3)+'–'+(bounds[i+1]/rate).toFixed(3)+'s | raw='+JSON.stringify(raw));}catch(e){if(g!==generation)return;log('Acoustic slice error: '+e);}
-results.push(base);
-if(!fullExperiment)continue;
-for(const v of contextVariants(m.pcm,rate,bounds[i],bounds[i+1])){
-if(g!==generation)return;let seq='?';const t=performance.now();
-try{const raw=await decode(v,rate,true);if(g!==generation)return;seq=raw.trim()?letters(raw).join(''):'?';log('Context slice #'+m.id+'.'+(i+1)+' | '+v.name+' | raw='+JSON.stringify(raw)+' | letters='+seq+' | latency='+Math.round(performance.now()-t)+' ms');}catch(e){if(g!==generation)return;log('Context slice error | '+v.name+' | '+e);}
-if(!byVariant[v.name])byVariant[v.name]=[];byVariant[v.name].push(seq);
-}
-}
-log('Acoustic alternative #'+m.id+' | letters='+results.join(' ')+' | diagnostic only; original unchanged');
-for(const name of Object.keys(byVariant))log('Context alternative #'+m.id+' | '+name+' | letters='+byVariant[name].join(' ')+' | diagnostic only; original unchanged');
+ const a=acousticCuts(m.pcm,rate);log('Acoustic #'+m.id+' | peak='+a.peak.toFixed(4)+' | candidates='+a.cuts.map(c=>(c.sample/rate).toFixed(3)+'s ratio='+c.ratio.toFixed(2)).join(', ')+' | PCM-relative time');
+ log('Acoustic RMS #'+m.id+' | 10ms frames (downsampled 50ms max): '+a.env.filter((v,i)=>i%5===0).map((v,i)=>Math.max(...a.env.slice(i*5,i*5+5)).toFixed(3)).join(' '));
+ if(!a.cuts.length){log('Acoustic #'+m.id+' | no reliable valley candidate; no split attempted');return;}
+ const bounds=[0,...a.cuts.map(c=>c.sample),m.pcm.length], results=[], byVariant={};
+ // Limit additional work on long alphabet sequences; do not silently skip diagnostics.
+ const fullExperiment=bounds.length-1<=8;
+ if(!fullExperiment)log('Context lab #'+m.id+' | long segment: original slices only (maximum 8 slices for context variants)');
+ for(let i=0;i<bounds.length-1;i++){
+  if(g!==generation)return;
+  const pcm=m.pcm.slice(bounds[i],bounds[i+1]);let base='?';
+  try{const raw=await decode({pcm},rate,true);if(g!==generation)return;base=raw.trim()?letters(raw).join(''):'?';log('Acoustic slice #'+m.id+'.'+(i+1)+' | '+(bounds[i]/rate).toFixed(3)+'–'+(bounds[i+1]/rate).toFixed(3)+'s | raw='+JSON.stringify(raw));}catch(e){if(g!==generation)return;log('Acoustic slice error: '+e);}
+  results.push(base);
+  if(!fullExperiment)continue;
+  for(const v of contextVariants(m.pcm,rate,bounds[i],bounds[i+1])){
+   if(g!==generation)return;let seq='?';const t=performance.now();
+   try{const raw=await decode(v,rate,true);if(g!==generation)return;seq=raw.trim()?letters(raw).join(''):'?';log('Context slice #'+m.id+'.'+(i+1)+' | '+v.name+' | raw='+JSON.stringify(raw)+' | letters='+seq+' | latency='+Math.round(performance.now()-t)+' ms');}catch(e){if(g!==generation)return;log('Context slice error | '+v.name+' | '+e);}
+   if(!byVariant[v.name])byVariant[v.name]=[];byVariant[v.name].push(seq);
+  }
+ }
+ log('Acoustic alternative #'+m.id+' | letters='+results.join(' ')+' | diagnostic only; original unchanged');
+ for(const name of Object.keys(byVariant))log('Context alternative #'+m.id+' | '+name+' | letters='+byVariant[name].join(' ')+' | diagnostic only; original unchanged');
 }
 
 // Smart Hybrid: candidate-only recognition, independent of the quiz answer.
@@ -198,114 +194,114 @@ function validSeq(s){return /^[A-Z]+$/.test(s);}
 function candidateText(groups,index){return groups.map((v,i)=>i===index?v.alt:v.base).join('');}
 // Only promote repeat-only insertions from separate strict acoustic slices.
 function repeatDecision(base,parts,cuts,relaxed){
-const reject=reason=>({proposal:'',reason});
-if(relaxed)return reject('relaxed-only');
-if(!validSeq(base)||parts.length!==cuts.length+1||parts.some(v=>!validSeq(v)))return reject('invalid-slices');
-const alt=parts.join('');if(alt.length<=base.length)return reject('no-insertion');
-const runs=s=>s.match(/(.)\1*/g)||[];const b=runs(base),a=runs(alt);
-if(a.length!==b.length||a.some((v,i)=>v[0]!==b[i][0]||v.length<b[i].length))return reject('not-repeat-only');
-// Count independently decoded boundaries inside each expanded run.
-// Mixed slices are allowed only when every added occurrence has boundary support.
-const boundaries=new Map();let pos=0;
-for(let i=0;i<parts.length-1;i++){pos+=parts[i].length;boundaries.set(pos,cuts[i].ratio);}
-let offset=0;
-for(let i=0;i<a.length;i++){
-const added=a[i].length-b[i].length;let supported=0;
-for(let j=1;j<a[i].length;j++){
-const ratio=boundaries.get(offset+j);
-if(Number.isFinite(ratio)&&ratio<=.30)supported++;
-}
-if(supported<added)return reject('insufficient-repeat-boundaries:'+a[i][0]);
-offset+=a[i].length;
-}
-return {proposal:alt,reason:'repeat-boundaries-supported'};
+ const reject=reason=>({proposal:'',reason});
+ if(relaxed)return reject('relaxed-only');
+ if(!validSeq(base)||parts.length!==cuts.length+1||parts.some(v=>!validSeq(v)))return reject('invalid-slices');
+ const alt=parts.join('');if(alt.length<=base.length)return reject('no-insertion');
+ const runs=s=>s.match(/(.)\1*/g)||[];const b=runs(base),a=runs(alt);
+ if(a.length!==b.length||a.some((v,i)=>v[0]!==b[i][0]||v.length<b[i].length))return reject('not-repeat-only');
+ // Count independently decoded boundaries inside each expanded run.
+ // Mixed slices are allowed only when every added occurrence has boundary support.
+ const boundaries=new Map();let pos=0;
+ for(let i=0;i<parts.length-1;i++){pos+=parts[i].length;boundaries.set(pos,cuts[i].ratio);}
+ let offset=0;
+ for(let i=0;i<a.length;i++){
+  const added=a[i].length-b[i].length;let supported=0;
+  for(let j=1;j<a[i].length;j++){
+   const ratio=boundaries.get(offset+j);
+   if(Number.isFinite(ratio)&&ratio<=.30)supported++;
+  }
+  if(supported<added)return reject('insufficient-repeat-boundaries:'+a[i][0]);
+  offset+=a[i].length;
+ }
+ return {proposal:alt,reason:'repeat-boundaries-supported'};
 }
 function repeatProposal(base,parts,cuts,relaxed){return repeatDecision(base,parts,cuts,relaxed).proposal;}
 async function hybridAudio(m,rate,g,raw,relaxed=false,evidence=null){
-const base=cleanSeq(raw),a=acousticCuts(m.pcm,rate,relaxed);
-log('Hybrid #'+m.id+' | relaxed='+relaxed+' | base='+base+' | valleys='+a.cuts.map(c=>(c.sample/rate).toFixed(3)+'s ratio='+c.ratio.toFixed(2)).join(', '));
-if(!base||a.cuts.length>7)return '';if(!a.cuts.length){if(evidence&&validSeq(base)){evidence.parts=[base];evidence.cuts=[];}return '';}
-const bounds=[0,...a.cuts.map(c=>c.sample),m.pcm.length],parts=[];
-for(let i=0;i<bounds.length-1;i++){
-if(g!==generation)return '';
-let v='';try{v=cleanSeq(await decode({pcm:paddedSlice(m.pcm,rate,bounds[i],bounds[i+1],100)},rate,true));
-if(g!==generation)return '';
-if(!validSeq(v)){v=cleanSeq(await decode({pcm:paddedSlice(m.pcm,rate,bounds[i],bounds[i+1],200)},rate,true));if(g!==generation)return '';}
-}catch(e){log('Hybrid slice error: '+e);return '';}
-log('Hybrid slice #'+m.id+'.'+(i+1)+' | letters='+v);
-if(!validSeq(v))return '';parts.push(v);
-}
-const alt=parts.join('');
-if(evidence){const decision=repeatDecision(base,parts,a.cuts,relaxed);evidence.proposal=decision.proposal;evidence.parts=parts.slice();evidence.cuts=a.cuts.slice();log('Repeat decision #'+m.id+' | parts='+parts.join('/')+' | '+decision.reason);}
-if(alt===base||!validSeq(alt))return '';
-log('Hybrid candidate #'+m.id+' | original='+base+' | alternative='+alt+' | manual choice only');return alt;
+ const base=cleanSeq(raw),a=acousticCuts(m.pcm,rate,relaxed);
+ log('Hybrid #'+m.id+' | relaxed='+relaxed+' | base='+base+' | valleys='+a.cuts.map(c=>(c.sample/rate).toFixed(3)+'s ratio='+c.ratio.toFixed(2)).join(', '));
+ if(!base||a.cuts.length>7)return '';if(!a.cuts.length){if(evidence&&validSeq(base)){evidence.parts=[base];evidence.cuts=[];}return '';}
+ const bounds=[0,...a.cuts.map(c=>c.sample),m.pcm.length],parts=[];
+ for(let i=0;i<bounds.length-1;i++){
+  if(g!==generation)return '';
+  let v='';try{v=cleanSeq(await decode({pcm:paddedSlice(m.pcm,rate,bounds[i],bounds[i+1],100)},rate,true));
+  if(g!==generation)return '';
+  if(!validSeq(v)){v=cleanSeq(await decode({pcm:paddedSlice(m.pcm,rate,bounds[i],bounds[i+1],200)},rate,true));if(g!==generation)return '';}
+  }catch(e){log('Hybrid slice error: '+e);return '';}
+  log('Hybrid slice #'+m.id+'.'+(i+1)+' | letters='+v);
+  if(!validSeq(v))return '';parts.push(v);
+ }
+ const alt=parts.join('');
+ if(evidence){const decision=repeatDecision(base,parts,a.cuts,relaxed);evidence.proposal=decision.proposal;evidence.parts=parts.slice();evidence.cuts=a.cuts.slice();log('Repeat decision #'+m.id+' | parts='+parts.join('/')+' | '+decision.reason);}
+ if(alt===base||!validSeq(alt))return '';
+ log('Hybrid candidate #'+m.id+' | original='+base+' | alternative='+alt+' | manual choice only');return alt;
 }
 // V2.9.4: bounded local refinement; never use expected spelling.
 function localRepeatCuts(pcm,rate){
-const a=acousticCuts(pcm,rate,true), out=a.cuts.slice();
-const env=a.env, hop=a.hop;
-// Local re-onset: a trough between two sustained energy rises.
-for(let i=12;i<env.length-12;i++){
-if(env[i]>env[i-1]||env[i]>env[i+1])continue;
-const left=Math.max(...env.slice(i-10,i-2)),right=Math.max(...env.slice(i+3,i+11));
-const low=Math.min(left,right),ratio=low?env[i]/low:1;
-if(low<Math.max(.003,a.peak*.13)||ratio>.65)continue;
-if(env[i+1]>low*.85||env[i-1]>low*.85)continue;
-if(ihop<rate.18||pcm.length-ihop<rate.18)continue;
-if(!out.some(c=>Math.abs(c.sample-ihop)<rate.10))out.push({sample:ihop,ratio});
-}
-return out.filter(c=>c.sample>=rate.18&&pcm.length-c.sample>=rate*.18).sort((a,b)=>a.ratio-b.ratio);
+ const a=acousticCuts(pcm,rate,true), out=a.cuts.slice();
+ const env=a.env, hop=a.hop;
+ // Local re-onset: a trough between two sustained energy rises.
+ for(let i=12;i<env.length-12;i++){
+  if(env[i]>env[i-1]||env[i]>env[i+1])continue;
+  const left=Math.max(...env.slice(i-10,i-2)),right=Math.max(...env.slice(i+3,i+11));
+  const low=Math.min(left,right),ratio=low?env[i]/low:1;
+  if(low<Math.max(.003,a.peak*.13)||ratio>.65)continue;
+  if(env[i+1]>low*.85||env[i-1]>low*.85)continue;
+  if(i*hop<rate*.18||pcm.length-i*hop<rate*.18)continue;
+  if(!out.some(c=>Math.abs(c.sample-i*hop)<rate*.10))out.push({sample:i*hop,ratio});
+ }
+ return out.filter(c=>c.sample>=rate*.18&&pcm.length-c.sample>=rate*.18).sort((a,b)=>a.ratio-b.ratio);
 }
 async function refineLocal(m,rate,g,evidence){
-const parts=evidence.parts||[],cuts=evidence.cuts||[];
-if(!parts.length||parts.length!==cuts.length+1||m.pcm.length>rate3)return '';
-const bounds=[0,...cuts.map(c=>c.sample),m.pcm.length], jobs=[];
-for(let i=0;i<parts.length;i++){
-if(bounds[i+1]-bounds[i]<rate.44)continue;
-const local=localRepeatCuts(m.pcm.subarray(bounds[i],bounds[i+1]),rate);
-for(const c of local.slice(0,2))jobs.push({i,sample:c.sample+bounds[i],ratio:c.ratio});
-}
-jobs.sort((a,b)=>a.ratio-b.ratio||b.i-a.i);
-log('Local refinement #'+m.id+' | candidates='+jobs.map(j=>j.i+':'+(j.sample/rate).toFixed(3)+'/'+j.ratio.toFixed(2)).join(','));
-const started=performance.now();
-for(const j of jobs.slice(0,2)){
-if(g!==generation||performance.now()-started>1800)return '';
-try{
-const pair=async pad=>{const a=cleanSeq(await decode({pcm:paddedSlice(m.pcm,rate,bounds[j.i],j.sample,pad)},rate,true));if(g!==generation)return [];const b=cleanSeq(await decode({pcm:paddedSlice(m.pcm,rate,j.sample,bounds[j.i+1],pad)},rate,true));return [a,b];};
-const first=await pair(100);if(g!==generation)return '';
-if(first.length!==2||first.some(v=>!validSeq(v)))continue;
-const d=repeatDecision(parts[j.i],first,[j],false);
-// A weaker acoustic boundary can produce a manual candidate, but never an automatic proposal.
-const shape=repeatDecision(parts[j.i],first,[{ratio:0}],false);
-if(!shape.proposal)continue;
-const second=await pair(200);if(g!==generation)return '';
-log('Local split #'+m.id+' | part='+parts[j.i]+' | pad100='+first.join('/')+' | pad200='+second.join('/')+' | '+d.reason);
-if(first.join('/')!==second.join('/'))continue;
-const refined=parts.slice();refined.splice(j.i,1,...first);
-const updated=cuts.slice();updated.splice(j.i,0,j);
-const proposal=repeatDecision(evidence.base,refined,updated,false);
-// Require repeat-only insertion relative to the full base as well.
-const manual=repeatDecision(evidence.base,refined,updated.map(c=>({ratio:0})),false);
-if(!manual.proposal)continue;
-log('Local candidate #'+m.id+' | letters='+manual.proposal+' | '+proposal.reason+' | manual choice only');
-evidence.localProposal=proposal.proposal;return manual.proposal;
-}catch(e){if(g===generation)log('Local refinement error: '+e);}
-}
-return '';
+ const parts=evidence.parts||[],cuts=evidence.cuts||[];
+ if(!parts.length||parts.length!==cuts.length+1||m.pcm.length>rate*3)return '';
+ const bounds=[0,...cuts.map(c=>c.sample),m.pcm.length], jobs=[];
+ for(let i=0;i<parts.length;i++){
+  if(bounds[i+1]-bounds[i]<rate*.44)continue;
+  const local=localRepeatCuts(m.pcm.subarray(bounds[i],bounds[i+1]),rate);
+  for(const c of local.slice(0,2))jobs.push({i,sample:c.sample+bounds[i],ratio:c.ratio});
+ }
+ jobs.sort((a,b)=>a.ratio-b.ratio||b.i-a.i);
+ log('Local refinement #'+m.id+' | candidates='+jobs.map(j=>j.i+':'+(j.sample/rate).toFixed(3)+'/'+j.ratio.toFixed(2)).join(','));
+ const started=performance.now();
+ for(const j of jobs.slice(0,2)){
+  if(g!==generation||performance.now()-started>1800)return '';
+  try{
+   const pair=async pad=>{const a=cleanSeq(await decode({pcm:paddedSlice(m.pcm,rate,bounds[j.i],j.sample,pad)},rate,true));if(g!==generation)return [];const b=cleanSeq(await decode({pcm:paddedSlice(m.pcm,rate,j.sample,bounds[j.i+1],pad)},rate,true));return [a,b];};
+   const first=await pair(100);if(g!==generation)return '';
+   if(first.length!==2||first.some(v=>!validSeq(v)))continue;
+   const d=repeatDecision(parts[j.i],first,[j],false);
+   // A weaker acoustic boundary can produce a manual candidate, but never an automatic proposal.
+   const shape=repeatDecision(parts[j.i],first,[{ratio:0}],false);
+   if(!shape.proposal)continue;
+   const second=await pair(200);if(g!==generation)return '';
+   log('Local split #'+m.id+' | part='+parts[j.i]+' | pad100='+first.join('/')+' | pad200='+second.join('/')+' | '+d.reason);
+   if(first.join('/')!==second.join('/'))continue;
+   const refined=parts.slice();refined.splice(j.i,1,...first);
+   const updated=cuts.slice();updated.splice(j.i,0,j);
+   const proposal=repeatDecision(evidence.base,refined,updated,false);
+   // Require repeat-only insertion relative to the full base as well.
+   const manual=repeatDecision(evidence.base,refined,updated.map(c=>({ratio:0})),false);
+   if(!manual.proposal)continue;
+   log('Local candidate #'+m.id+' | letters='+manual.proposal+' | '+proposal.reason+' | manual choice only');
+   evidence.localProposal=proposal.proposal;return manual.proposal;
+  }catch(e){if(g===generation)log('Local refinement error: '+e);}
+ }
+ return '';
 }
 function recordEdit(kind){clearRetryOffer();const v=$('answer').value;log('Review edit | '+kind+' | before='+JSON.stringify(lastEdit)+' | after='+JSON.stringify(v));lastEdit=v;}
 function showAlternatives(){
-const box=$('alternatives');box.textContent='';
-if(hybridGroups.some(v=>v.proposal)){const b=document.createElement('button');b.textContent='Keep original '+originalLetters;b.onclick=()=>{if(reviewed||!reviewReady)return;$('answer').value=originalLetters;selected=0;drawKeys();recordEdit('keep original');};box.appendChild(b);}
-hybridGroups.forEach((v,i)=>{for(const alt of [...new Set([v.alt,v.extra].filter(Boolean))]){const value=hybridGroups.map((w,j)=>j===i?alt:(w.proposal||w.base)).join('');const b=document.createElement('button');b.textContent='Try '+value;b.onclick=()=>{if(reviewed||!reviewReady)return;$('answer').value=value;selected=0;drawKeys();recordEdit('candidate');};box.appendChild(b);}});
-if(hybridGroups.filter(v=>v.alt).length>1){const b=document.createElement('button');b.textContent='Try all alternatives';b.onclick=()=>{if(reviewed||!reviewReady)return;$('answer').value=hybridGroups.map(v=>v.alt||v.base).join('');selected=0;drawKeys();recordEdit('all candidates');};box.appendChild(b);}
+ const box=$('alternatives');box.textContent='';
+ if(hybridGroups.some(v=>v.proposal)){const b=document.createElement('button');b.textContent='Keep original '+originalLetters;b.onclick=()=>{if(reviewed||!reviewReady)return;$('answer').value=originalLetters;selected=0;drawKeys();recordEdit('keep original');};box.appendChild(b);}
+ hybridGroups.forEach((v,i)=>{for(const alt of [...new Set([v.alt,v.extra].filter(Boolean))]){const value=hybridGroups.map((w,j)=>j===i?alt:(w.proposal||w.base)).join('');const b=document.createElement('button');b.textContent='Try '+value;b.onclick=()=>{if(reviewed||!reviewReady)return;$('answer').value=value;selected=0;drawKeys();recordEdit('candidate');};box.appendChild(b);}});
+ if(hybridGroups.filter(v=>v.alt).length>1){const b=document.createElement('button');b.textContent='Try all alternatives';b.onclick=()=>{if(reviewed||!reviewReady)return;$('answer').value=hybridGroups.map(v=>v.alt||v.base).join('');selected=0;drawKeys();recordEdit('all candidates');};box.appendChild(b);}
 }
 
 async function compareAudio(m,rate,g,baseline){
-const variants=[['canonical',true,narrowGrammar],['general',false,null]];
-for(const v of variants){if(g!==generation)return;const t=performance.now();try{const raw=await decode(m,rate,v[1],v[2]);if(g!==generation)return;log('Lab #'+m.id+' | '+v[0]+' | raw='+JSON.stringify(raw)+' | letters='+(raw.trim()?letters(raw).join(' '):'(empty)')+' | latency='+Math.round(performance.now()-t)+' ms | same PCM samples='+m.pcm.length+' | baseline='+JSON.stringify(baseline));}catch(e){if(g===generation)log('Lab #'+m.id+' | '+v[0]+' error: '+e);}}
+ const variants=[['canonical',true,narrowGrammar],['general',false,null]];
+ for(const v of variants){if(g!==generation)return;const t=performance.now();try{const raw=await decode(m,rate,v[1],v[2]);if(g!==generation)return;log('Lab #'+m.id+' | '+v[0]+' | raw='+JSON.stringify(raw)+' | letters='+(raw.trim()?letters(raw).join(' '):'(empty)')+' | latency='+Math.round(performance.now()-t)+' ms | same PCM samples='+m.pcm.length+' | baseline='+JSON.stringify(baseline));}catch(e){if(g===generation)log('Lab #'+m.id+' | '+v[0]+' error: '+e);}}
 }
-function enqueue(m,rate,group,g,mode){pending++;const t=performance.now();queue=queue.then(async()=>{if(g!==generation)return;try{const raw=await decode(m,rate,mode!=='general');if(g!==generation)return;if((mode==='lab'||mode==='acoustic')){log('Lab baseline #'+m.id+' | raw='+JSON.stringify(raw)+' | PCM samples='+m.pcm.length+' | rate='+rate);await compareAudio(m,rate,g,raw);if(g!==generation)return;if(mode==='acoustic')await acousticLab(m,rate,g);if(g!==generation)return;}if(mode==='hybrid'){const evidence={base:cleanSeq(raw)};const alt=await hybridAudio(m,rate,g,raw,false,evidence);if(g!==generation)return;let extra='';if(raw.trim()&&m.end-m.start<3){const strict=acousticCuts(m.pcm,rate),loose=acousticCuts(m.pcm,rate,true);if(loose.cuts.length>strict.cuts.length&&loose.cuts.length<=7){extra=await hybridAudio(m,rate,g,raw,true);if(g!==generation)return;}}let local='';if(!retry&&!extra&&validSeq(evidence.base)){local=await refineLocal(m,rate,g,evidence);if(g!==generation)return;}let speechFlag=false; if(raw.trim()&&m.end-m.start<1.5&&!alt&&!extra&&!local&&(cleanSeq(raw).includes('?')||cleanSeq(raw).length<=2)){try{const general=await decode(m,rate,false);if(g!==generation)return;const words=general.toLowerCase().trim().split(/\s+/);speechFlag=words.some(w=>['hello','goodbye','thanks','sorry','please','morning','hi'].includes(w));if(speechFlag){nonLetterCount++;log('Possible non-letter speech #'+m.id+' | general='+JSON.stringify(general)+' | manual review required');}}catch(e){if(g!==generation)return;log('General check unavailable: '+e);}}const proposal=!speechFlag&&!retry&&(!extra||extra===alt)?(local?(evidence.localProposal||''):(evidence.proposal||'')):'';hybridGroups.push({base:cleanSeq(raw),alt,extra:local|| (extra!==alt?extra:''),speechFlag,proposal});if(proposal)log('Provisional repeat #'+m.id+' | original='+cleanSeq(raw)+' | displayed='+proposal+' | manual confirmation required');}if(!raw.trim()&&m.end-m.start<.10){group.remove();log('Short empty noise ignored #'+m.id+' | duration='+Math.round((m.end-m.start)1000)+' ms');return;}if(!raw.trim()){group.remove();emptyCount++;log('Empty recognition #'+m.id+' | no letter inserted | review required');return;}const seq=letters(raw);group.dataset.raw=seq.join('');const h0=mode==='hybrid'?hybridGroups[hybridGroups.length-1]:null;renderLetters(group,h0&&h0.proposal?h0.proposal.split(''):seq);if(mode==='hybrid'){const h=hybridGroups[hybridGroups.length-1];if(h&&(h.alt||h.extra||h.speechFlag))for(const tile of group.children)tile.classList.add('unknown');}group.title='Raw: '+raw;log('Segment result #'+m.id+' | raw='+JSON.stringify(raw)+' | letters='+seq.join(' ')+' | mode='+mode+' | total processing='+Math.round(performance.now()-t)+' ms | review required');if(mode==='compare'){const t2=performance.now();const other=await decode(m,rate,false);if(g!==generation)return;const alt=letters(other);group.title+=' | General: '+alt.join(' ')+' ('+other+')';log('Compare #'+m.id+' | general raw='+JSON.stringify(other)+' | letters='+alt.join(' ')+' | latency='+Math.round(performance.now()-t2)+' ms');if(alt.join(' ')!==seq.join(' ')){for(const tile of group.children)tile.classList.add('unknown');log('Decoder disagreement #'+m.id+' | review required');}}}catch(e){if(g===generation){renderLetters(group,['?']);log('Recognition error: '+e);}}}).finally(()=>{pending--;if(!active&&pending===0){controls(false);if(reviewReady&&!reviewed&&!restoredAfterCancel)enableReview();if(restoredAfterCancel)drawKeys();restoredAfterCancel=false;}});}
+function enqueue(m,rate,group,g,mode){pending++;const t=performance.now();queue=queue.then(async()=>{if(g!==generation)return;try{const raw=await decode(m,rate,mode!=='general');if(g!==generation)return;if((mode==='lab'||mode==='acoustic')){log('Lab baseline #'+m.id+' | raw='+JSON.stringify(raw)+' | PCM samples='+m.pcm.length+' | rate='+rate);await compareAudio(m,rate,g,raw);if(g!==generation)return;if(mode==='acoustic')await acousticLab(m,rate,g);if(g!==generation)return;}if(mode==='hybrid'){const evidence={base:cleanSeq(raw)};const alt=await hybridAudio(m,rate,g,raw,false,evidence);if(g!==generation)return;let extra='';if(raw.trim()&&m.end-m.start<3){const strict=acousticCuts(m.pcm,rate),loose=acousticCuts(m.pcm,rate,true);if(loose.cuts.length>strict.cuts.length&&loose.cuts.length<=7){extra=await hybridAudio(m,rate,g,raw,true);if(g!==generation)return;}}let local='';if(!retry&&!extra&&validSeq(evidence.base)){local=await refineLocal(m,rate,g,evidence);if(g!==generation)return;}let speechFlag=false; if(raw.trim()&&m.end-m.start<1.5&&!alt&&!extra&&!local&&(cleanSeq(raw).includes('?')||cleanSeq(raw).length<=2)){try{const general=await decode(m,rate,false);if(g!==generation)return;const words=general.toLowerCase().trim().split(/\s+/);speechFlag=words.some(w=>['hello','goodbye','thanks','sorry','please','morning','hi'].includes(w));if(speechFlag){nonLetterCount++;log('Possible non-letter speech #'+m.id+' | general='+JSON.stringify(general)+' | manual review required');}}catch(e){if(g!==generation)return;log('General check unavailable: '+e);}}const proposal=!speechFlag&&!retry&&(!extra||extra===alt)?(local?(evidence.localProposal||''):(evidence.proposal||'')):'';hybridGroups.push({base:cleanSeq(raw),alt,extra:local|| (extra!==alt?extra:''),speechFlag,proposal});if(proposal)log('Provisional repeat #'+m.id+' | original='+cleanSeq(raw)+' | displayed='+proposal+' | manual confirmation required');}if(!raw.trim()&&m.end-m.start<.10){group.remove();log('Short empty noise ignored #'+m.id+' | duration='+Math.round((m.end-m.start)*1000)+' ms');return;}if(!raw.trim()){group.remove();emptyCount++;log('Empty recognition #'+m.id+' | no letter inserted | review required');return;}const seq=letters(raw);group.dataset.raw=seq.join('');const h0=mode==='hybrid'?hybridGroups[hybridGroups.length-1]:null;renderLetters(group,h0&&h0.proposal?h0.proposal.split(''):seq);if(mode==='hybrid'){const h=hybridGroups[hybridGroups.length-1];if(h&&(h.alt||h.extra||h.speechFlag))for(const tile of group.children)tile.classList.add('unknown');}group.title='Raw: '+raw;log('Segment result #'+m.id+' | raw='+JSON.stringify(raw)+' | letters='+seq.join(' ')+' | mode='+mode+' | total processing='+Math.round(performance.now()-t)+' ms | review required');if(mode==='compare'){const t2=performance.now();const other=await decode(m,rate,false);if(g!==generation)return;const alt=letters(other);group.title+=' | General: '+alt.join(' ')+' ('+other+')';log('Compare #'+m.id+' | general raw='+JSON.stringify(other)+' | letters='+alt.join(' ')+' | latency='+Math.round(performance.now()-t2)+' ms');if(alt.join(' ')!==seq.join(' ')){for(const tile of group.children)tile.classList.add('unknown');log('Decoder disagreement #'+m.id+' | review required');}}}catch(e){if(g===generation){renderLetters(group,['?']);log('Recognition error: '+e);}}}).finally(()=>{pending--;if(!active&&pending===0){controls(false);if(reviewReady&&!reviewed&&!restoredAfterCancel)enableReview();if(restoredAfterCancel)drawKeys();restoredAfterCancel=false;}});}
 function restoreRetry(value,reason){const r=retry;if(!r)return;retry=null;originalLetters=r.original;lastEdit=r.lastEdit;hybridGroups=r.groups;emptyCount=r.empty;nonLetterCount=r.nonLetter;reviewReady=true;reviewed=false;selected=r.index;$('segments').replaceChildren(...r.nodes);$('answer').value=r.answer;$('answer').disabled=false;$('edit').disabled=false;$('confirm').disabled=false;$('keyboard').hidden=false;$('uncertain').textContent=r.notice;drawKeys();showAlternatives();$('state').textContent=reason;const box=$('retryChoice');box.textContent='';box.hidden=true;retryOffer=null;if(/^[A-Z]$/.test(value)){retryOffer={index:r.index,answer:r.answer,letter:value};box.hidden=false;const b=document.createElement('button');b.textContent='Use '+value+' for letter '+(r.index+1);b.onclick=()=>{const o=retryOffer;if(!o||!reviewReady||reviewed||active||pending||$('answer').value!==o.answer)return;const a=o.answer.split('');a[o.index]=o.letter;$('answer').value=a.join('');selected=o.index;drawKeys();recordEdit('single letter retry');clearRetryOffer();$('state').textContent='Check what Buddy heard';};box.appendChild(b);const keep=document.createElement('button');keep.textContent='Keep original letter';keep.onclick=()=>{log('Single letter retry declined | position='+(r.index+1));clearRetryOffer();};box.appendChild(keep);}log('Single letter retry | index='+r.index+' | result='+JSON.stringify(value)+' | '+reason);}
 function clearRetryOffer(){retryOffer=null;$('retryChoice').hidden=true;$('retryChoice').textContent='';}
 function enableReview(){const shown=Array.from($('segments').querySelectorAll('.seg')).map(t=>t.textContent).join('');const seq=Array.from($('segments').children).map(t=>t.dataset.raw===undefined?t.textContent:t.dataset.raw).join('');if(retry){const ok=!nonLetterCount&&!emptyCount&&/^[A-Z]$/.test(seq);restoreRetry(ok?seq:'',ok?'Confirm the new letter':'No clear single letter. Original answer kept.');return;}originalLetters=seq;lastEdit=shown;$('answer').value=shown;selected=0;$('uncertain').textContent=(shown!==seq?'Amber letters are a provisional repeat suggestion. Check them or restore the original. ':'')+(emptyCount?emptyCount+' sound segment(s) could not be recognized. Check for missing letters. ':'')+(nonLetterCount?'Possible ordinary speech detected. Please check or retry.':'');$('edit').disabled=false;$('confirm').disabled=false;$('state').textContent=nonLetterCount?'Possible ordinary speech — check or retry':'Check what Buddy heard';$('keyboard').hidden=false;drawKeys();showAlternatives();log('Review ready | raw letters='+seq+' | displayed='+shown);}
@@ -318,148 +314,144 @@ $('confirm').onclick=()=>{const value=$('answer').value.toUpperCase().replace(/\
 function controls(on){$('start').disabled=on||!model||pending>0;$('done').disabled=$('cancel').disabled=!on;$('threshold').disabled=on;$('adaptive').disabled=on;$('mode').disabled=on||pending>0;}
 function requestDone(){const x=active;if(!x||x.finishing)return;if(!x.node){stop('Cancelled before ready');return;}x.finishing=true;$('done').disabled=true;$('state').textContent='Finishing recognition…';clearTimeout(x.limit);x.flushTimer=setTimeout(()=>{if(active===x)stop('Flush timeout — retry');},3000);x.node.port.postMessage({type:'flush'});log('Done requested | flushing active audio');}
 function stop(reason){const x=active;reviewReady=reason==='Done';if(reason!=='Done')generation++;active=null;controls(false);$('meter').value=0;$('state').textContent=reason;if(!x)return;closePreview(x);clearTimeout(x.limit);clearTimeout(x.flushTimer);if(x.node){x.node.port.onmessage=null;x.node.disconnect();}if(x.source)x.source.disconnect();if(x.stream)x.stream.getTracks().forEach(t=>t.stop());if(x.ctx)x.ctx.close().catch(()=>{});if(Number.isFinite(x.minThreshold))log('Threshold range | min='+x.minThreshold.toFixed(5)+' | max='+x.maxThreshold.toFixed(5));log('Stopped: '+reason+' | captured audio seconds='+x.last.toFixed(2)+' | completed segments='+x.count+' | wall seconds='+((performance.now()-x.start)/1000).toFixed(2));if(reviewReady){$('state').textContent='Finishing recognition…';if(!pending)enableReview();}else if(retry){restoredAfterCancel=pending>0;restoreRetry('','Retry cancelled or interrupted. Original answer kept.');}}
-async function start(){if(active||!model||pending)return;const g=++generation;const x={start:performance.now(),last:0,count:0,speaking:false,mode:retry?'hybrid':$('mode').value};active=x;clearRetryOffer();reviewReady=false;reviewed=false;emptyCount=0;originalLetters='';selected=0;hybridGroups=[];nonLetterCount=0;lastEdit='';$('alternatives').textContent='';$('keyboard').hidden=true;$('uncertain').textContent='';$('answer').value='';$('answer').disabled=$('edit').disabled=$('confirm').disabled=true;controls(true);$('segments').textContent='';$('state').textContent=retry?'Opening microphone for one letter…':'Opening microphone…';try{const AC=window.AudioContext||window.webkitAudioContext;if(!isSecureContext||!AC||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.AudioWorkletNode)throw Error('Secure microphone / AudioWorklet unavailable. Use HTTPS or localhost.');x.ctx=new AC();x.ctx.addEventListener('statechange',()=>{log('AudioContext state | '+x.ctx.state);});await x.ctx.resume();if(g!==generation)return;const s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:false}});if(g!==generation){s.getTracks().forEach(t=>t.stop());return;}x.stream=s;const url=URL.createObjectURL(new Blob([processor],{type:'text/javascript'}));try{await x.ctx.audioWorklet.addModule(url);}finally{URL.revokeObjectURL(url);}if(g!==generation)return;const threshold=Number($('threshold').value);if(!Number.isFinite(threshold)||threshold<.002||threshold>.2)throw Error('Invalid threshold');x.source=x.ctx.createMediaStreamSource(s);x.node=new AudioWorkletNode(x.ctx,'voice-capture',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],processorOptions:{threshold,adaptive:$('adaptive').checked}});x.node.port.onmessage=e=>{if(active!==x)return;const m=e.data;if(m.type==='flushed'){x.last=m.t;log('Audio flush acknowledged');stop('Done');return;}if(m.type==='meter'){x.last=m.t;x.minThreshold=Math.min(x.minThreshold===undefined?Infinity:x.minThreshold,m.threshold);x.maxThreshold=Math.max(x.maxThreshold===undefined?0:x.maxThreshold,m.threshold);x.speaking=m.active;$('meter').value=Math.min(100,m.rms400);$('stats').textContent='Captured '+m.t.toFixed(1)+' s · RMS '+m.rms.toFixed(4)+' · Threshold '+m.threshold.toFixed(4)+' · Segments '+x.count;if(!x.finishing)$('state').textContent=m.active?'Sound detected — listening':'Listening — take your time';}else if(m.type==='chunk'){feedPreview(x,m.pcm);}else if(m.type==='split'){log('Long segment finalized at safety boundary; review required');}else if(m.type==='onset'){x.speaking=true;openPreview(x);log('Sound onset at '+m.t.toFixed(3)+' s');}else if(m.type==='segment'){closePreview(x);x.count++;x.speaking=false;const tile=document.createElement('span');tile.className='group';const placeholder=document.createElement('span');placeholder.className='seg';placeholder.textContent='…';tile.appendChild(placeholder);enqueue(m,x.ctx.sampleRate,tile,g,x.mode);$('segments').appendChild(tile);log('Segment '+m.id+' | start='+m.start.toFixed(3)+' | end='+m.end.toFixed(3)+' | endpoint delay='+Math.round((m.detected-m.end)*1000)+' ms');}};x.node.onprocessorerror=()=>{if(active===x)stop('Audio processor error');};s.getTracks().forEach(t=>{t.onended=()=>{if(active===x)stop('Microphone disconnected');};t.onmute=()=>{if(active===x)log('Microphone temporarily muted');};t.onunmute=()=>{if(active===x)log('Microphone unmuted');};});x.source.connect(x.node);const mute=x.ctx.createGain();mute.gain.value=0;x.node.connect(mute).connect(x.ctx.destination);$('state').textContent='Listening — take your time';log('Capture ready | sampleRate='+x.ctx.sampleRate+' | threshold='+threshold+' | adaptive='+$('adaptive').checked+' | mode='+x.mode+' | startup='+Math.round(performance.now()-x.start)+' ms');x.limit=setTimeout(()=>{if(active===x){log('180-second safety limit — finalizing');requestDone();}},180000);}catch(e){if(active===x){log(String(e));stop('Capture failed');}}}
+async function start(){if(active||!model||pending)return;const g=++generation;const x={start:performance.now(),last:0,count:0,speaking:false,mode:retry?'hybrid':$('mode').value};active=x;clearRetryOffer();reviewReady=false;reviewed=false;emptyCount=0;originalLetters='';selected=0;hybridGroups=[];nonLetterCount=0;lastEdit='';$('alternatives').textContent='';$('keyboard').hidden=true;$('uncertain').textContent='';$('answer').value='';$('answer').disabled=$('edit').disabled=$('confirm').disabled=true;controls(true);$('segments').textContent='';$('state').textContent=retry?'Opening microphone for one letter…':'Opening microphone…';try{const AC=window.AudioContext||window.webkitAudioContext;if(!isSecureContext||!AC||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.AudioWorkletNode)throw Error('Secure microphone / AudioWorklet unavailable. Use HTTPS or localhost.');x.ctx=new AC();x.ctx.addEventListener('statechange',()=>{log('AudioContext state | '+x.ctx.state);});await x.ctx.resume();if(g!==generation)return;const s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:false}});if(g!==generation){s.getTracks().forEach(t=>t.stop());return;}x.stream=s;const url=URL.createObjectURL(new Blob([processor],{type:'text/javascript'}));try{await x.ctx.audioWorklet.addModule(url);}finally{URL.revokeObjectURL(url);}if(g!==generation)return;const threshold=Number($('threshold').value);if(!Number.isFinite(threshold)||threshold<.002||threshold>.2)throw Error('Invalid threshold');x.source=x.ctx.createMediaStreamSource(s);x.node=new AudioWorkletNode(x.ctx,'voice-capture',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],processorOptions:{threshold,adaptive:$('adaptive').checked}});x.node.port.onmessage=e=>{if(active!==x)return;const m=e.data;if(m.type==='flushed'){x.last=m.t;log('Audio flush acknowledged');stop('Done');return;}if(m.type==='meter'){x.last=m.t;x.minThreshold=Math.min(x.minThreshold===undefined?Infinity:x.minThreshold,m.threshold);x.maxThreshold=Math.max(x.maxThreshold===undefined?0:x.maxThreshold,m.threshold);x.speaking=m.active;$('meter').value=Math.min(100,m.rms*400);$('stats').textContent='Captured '+m.t.toFixed(1)+' s · RMS '+m.rms.toFixed(4)+' · Threshold '+m.threshold.toFixed(4)+' · Segments '+x.count;if(!x.finishing)$('state').textContent=m.active?'Sound detected — listening':'Listening — take your time';}else if(m.type==='chunk'){feedPreview(x,m.pcm);}else if(m.type==='split'){log('Long segment finalized at safety boundary; review required');}else if(m.type==='onset'){x.speaking=true;openPreview(x);log('Sound onset at '+m.t.toFixed(3)+' s');}else if(m.type==='segment'){closePreview(x);x.count++;x.speaking=false;const tile=document.createElement('span');tile.className='group';const placeholder=document.createElement('span');placeholder.className='seg';placeholder.textContent='…';tile.appendChild(placeholder);enqueue(m,x.ctx.sampleRate,tile,g,x.mode);$('segments').appendChild(tile);log('Segment '+m.id+' | start='+m.start.toFixed(3)+' | end='+m.end.toFixed(3)+' | endpoint delay='+Math.round((m.detected-m.end)*1000)+' ms');}};x.node.onprocessorerror=()=>{if(active===x)stop('Audio processor error');};s.getTracks().forEach(t=>{t.onended=()=>{if(active===x)stop('Microphone disconnected');};t.onmute=()=>{if(active===x)log('Microphone temporarily muted');};t.onunmute=()=>{if(active===x)log('Microphone unmuted');};});x.source.connect(x.node);const mute=x.ctx.createGain();mute.gain.value=0;x.node.connect(mute).connect(x.ctx.destination);$('state').textContent='Listening — take your time';log('Capture ready | sampleRate='+x.ctx.sampleRate+' | threshold='+threshold+' | adaptive='+$('adaptive').checked+' | mode='+x.mode+' | startup='+Math.round(performance.now()-x.start)+' ms');x.limit=setTimeout(()=>{if(active===x){log('180-second safety limit — finalizing');requestDone();}},180000);}catch(e){if(active===x){log(String(e));stop('Capture failed');}}}
 $('start').onclick=start;$('done').onclick=requestDone;$('cancel').onclick=()=>{const wasRetry=!!retry;stop('Cancelled');if(!wasRetry)$('segments').textContent='';};$('clear').onclick=()=>{logs.length=0;$('log').textContent='';};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(logs.join('\n'));$('copy').textContent='Copied';}catch(e){log('Clipboard unavailable; select report manually');}};document.addEventListener('visibilitychange',()=>{if(document.hidden){if(active)stop('Page hidden');else{generation++;reviewReady=false;$('keyboard').hidden=true;$('edit').disabled=$('confirm').disabled=$('answer').disabled=true;}}});window.addEventListener('pagehide',()=>{if(active)stop('Page closed');});const capability={secure:isSecureContext,topLevel:self===top,microphone:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),audioContext:!!(window.AudioContext||window.webkitAudioContext),worklet:!!window.AudioWorkletNode,wasm:typeof WebAssembly==='object',online:navigator.onLine};$('device').textContent=Object.keys(capability).map(k=>k+': '+capability[k]).join(' · ');log('Device readiness | '+JSON.stringify(capability));log('Device detail | '+JSON.stringify({protocol:location.protocol,serviceWorker:'serviceWorker' in navigator,cacheStorage:'caches' in window,touchPoints:navigator.maxTouchPoints||0,viewport:innerWidth+'x'+innerHeight,orientation:innerWidth>innerHeight?'landscape':'portrait'}));window.addEventListener('orientationchange',()=>log('Orientation changed'));document.addEventListener('visibilitychange',()=>log('Visibility | '+document.visibilityState));window.addEventListener('offline',()=>log('Network offline'));window.addEventListener('online',()=>log('Network online'));log('V2.9.4 | secure='+isSecureContext+' | iframe='+(self!==top)+' | '+navigator.userAgent);
 
 let offlineWorker=null;
 function workerRequest(worker,type){return new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();reject(Error('Offline request timed out'));},180000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(e.data&&e.data.ok)resolve(e.data);else reject(Error(e.data&&e.data.error||'Cache request failed'));};try{worker.postMessage({type},[channel.port2]);}catch(e){clearTimeout(timer);channel.port1.close();reject(e);}});}
 
 async function getOfflineController() {
-const service = navigator.serviceWorker;
+    const service = navigator.serviceWorker;
 
-await service.register('./wa-sw.js', {
-    updateViaCache: 'none'
-});
+    await service.register('./wa-sw.js', {
+        updateViaCache: 'none'
+    });
 
-await service.ready;
+    await service.ready;
 
-for (let i = 0; i < 40; i++) {
-    const controller = service.controller;
+    for (let i = 0; i < 40; i++) {
+        const controller = service.controller;
 
-    if (controller) {
-        const info = await workerRequest(
-            controller, 'status'
-        );
+        if (controller) {
+            const info = await workerRequest(
+                controller, 'status'
+            );
 
-        if (info.version === 'V2.9.4') {
-            return controller;
+            if (info.version === 'V2.9.4') {
+                return controller;
+            }
         }
+
+        await new Promise(resolve => {
+            setTimeout(resolve, 500);
+        });
     }
 
-    await new Promise(resolve => {
-        setTimeout(resolve, 500);
-    });
-}
-
-throw Error(
-    'V2.9.4 worker not controlling page. Reload online.'
-);
-
+    throw Error(
+        'V2.9.4 worker not controlling page. Reload online.'
+    );
 }
 
 function showOfflineStatus(info) {
-const controlled =
-navigator.serviceWorker.controller === offlineWorker;
+    const controlled =
+        navigator.serviceWorker.controller === offlineWorker;
 
-const ready = info.complete &&
-    controlled &&
-    info.version === 'V2.9.4';
+    const ready = info.complete &&
+        controlled &&
+        info.version === 'V2.9.4';
 
-$('offlineState').textContent = ready ?
-    'Offline ready - controlled + 3/3 verified' :
-    'Offline files not ready';
+    $('offlineState').textContent = ready ?
+        'Offline ready - controlled + 3/3 verified' :
+        'Offline files not ready';
 
-log('Offline status | ' + JSON.stringify(info) +
-    ' | controlled=' + controlled);
-
+    log('Offline status | ' + JSON.stringify(info) +
+        ' | controlled=' + controlled);
 }
 
 async function initOffline() {
-$('offlinePrepare').disabled = true;
+    $('offlinePrepare').disabled = true;
 
-if (!isSecureContext ||
-    !('serviceWorker' in navigator) ||
-    !('caches' in window)) {
-    $('offlineState').textContent =
-        'Offline cache unavailable';
-    return;
-}
+    if (!isSecureContext ||
+        !('serviceWorker' in navigator) ||
+        !('caches' in window)) {
+        $('offlineState').textContent =
+            'Offline cache unavailable';
+        return;
+    }
 
-try {
-    offlineWorker = await getOfflineController();
+    try {
+        offlineWorker = await getOfflineController();
 
-    const info = await workerRequest(
-        offlineWorker, 'status'
-    );
+        const info = await workerRequest(
+            offlineWorker, 'status'
+        );
 
-    showOfflineStatus(info);
-    $('offlinePrepare').disabled = false;
+        showOfflineStatus(info);
+        $('offlinePrepare').disabled = false;
 
-} catch (error) {
-    $('offlineState').textContent =
-        'Offline setup unavailable - reload online';
+    } catch (error) {
+        $('offlineState').textContent =
+            'Offline setup unavailable - reload online';
 
-    log('Offline setup error | ' + error);
-}
-
+        log('Offline setup error | ' + error);
+    }
 }
 
 $('offlinePrepare').onclick = async () => {
-if (!offlineWorker || active || pending) return;
+    if (!offlineWorker || active || pending) return;
 
-$('offlinePrepare').disabled = true;
-$('offlineState').textContent =
-    'Preparing and verifying offline files...';
-
-try {
-    offlineWorker = await getOfflineController();
-
-    const info = await workerRequest(
-        offlineWorker, 'prepare'
-    );
-
-    showOfflineStatus(info);
-
-} catch (error) {
+    $('offlinePrepare').disabled = true;
     $('offlineState').textContent =
-        'Offline preparation failed';
+        'Preparing and verifying offline files...';
 
-    log('Offline preparation error | ' + error);
+    try {
+        offlineWorker = await getOfflineController();
 
-} finally {
-    $('offlinePrepare').disabled = false;
-}
+        const info = await workerRequest(
+            offlineWorker, 'prepare'
+        );
 
+        showOfflineStatus(info);
+
+    } catch (error) {
+        $('offlineState').textContent =
+            'Offline preparation failed';
+
+        log('Offline preparation error | ' + error);
+
+    } finally {
+        $('offlinePrepare').disabled = false;
+    }
 };
 
 initOffline();loadModel();
 </script><script>
 (function(){
-const params=new URLSearchParams(location.hash.slice(1)),host=params.get('host'),key=params.get('key'),peer=window.opener;
-history.replaceState(null,'',location.pathname);
-const status=document.getElementById('connection'),panel=document.querySelector('main');
-if(!peer||!/^https://(?:[a-z0-9-]+.)*googleusercontent.com$|^https://script.google.com$/.test(host)||!key||!/^[a-f0-9]{48}$/.test(key)){
-status.textContent='Open Speak from Word Adventure. You can close this tab.';return;
-}
-let connected=false,sent=false;
-function send(type,value){peer.postMessage({v:'WA30',key:key,type:type,value:value},host);}
-window.addEventListener('message',function(e){
-const d=e.data;
-if(e.origin!==host||e.source!==peer||!d||d.key!==key||d.v!=='WA30'||d.type!=='ok'||connected)return;
-connected=true;panel.hidden=false;status.textContent='Speak on this device · No audio upload';
-});
-function leave(){if(!sent)send('cancel');if(active)stop('Cancelled');panel.hidden=true;status.textContent='Return to Word Adventure.';window.close();}
-document.getElementById('back').onclick=leave;
-const confirmBtn=document.getElementById('confirm');
-confirmBtn.addEventListener('click',function(){
-const value=document.getElementById('answer').value;
-if(!connected||sent||!reviewed||active||pending||!/^[A-Z]{1,256}$/.test(value))return;
-sent=true;send('confirmed',value);panel.hidden=true;status.textContent='Return to Word Adventure to check your letters.';
-});
-window.addEventListener('pagehide',function(){if(active)stop('Cancelled');});
-setInterval(function(){if(peer.closed){if(active)stop('Cancelled');panel.hidden=true;status.textContent='Session closed. Return to Word Adventure.';window.close();}},800);
-send('ready');
-setTimeout(function(){if(!connected)status.textContent='Connection failed. Return to Word Adventure and try again.';},10000);
+ const params=new URLSearchParams(location.hash.slice(1)),host=params.get('host'),key=params.get('key'),peer=window.opener;
+ history.replaceState(null,'',location.pathname);
+ const status=document.getElementById('connection'),panel=document.querySelector('main');
+ if(!peer||!/^https:\/\/(?:[a-z0-9-]+\.)*googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(host)||!key||!/^[a-f0-9]{48}$/.test(key)){
+  status.textContent='Open Speak from Word Adventure. You can close this tab.';return;
+ }
+ let connected=false,sent=false;
+ function send(type,value){peer.postMessage({v:'WA30',key:key,type:type,value:value},host);}
+ window.addEventListener('message',function(e){
+  const d=e.data;
+  if(e.origin!==host||e.source!==peer||!d||d.key!==key||d.v!=='WA30'||d.type!=='ok'||connected)return;
+  connected=true;panel.hidden=false;status.textContent='Speak on this device · No audio upload';
+ });
+ function leave(){if(!sent)send('cancel');if(active)stop('Cancelled');panel.hidden=true;status.textContent='Return to Word Adventure.';window.close();}
+ document.getElementById('back').onclick=leave;
+ const confirmBtn=document.getElementById('confirm');
+ confirmBtn.addEventListener('click',function(){
+  const value=document.getElementById('answer').value;
+  if(!connected||sent||!reviewed||active||pending||!/^[A-Z]{1,256}$/.test(value))return;
+  sent=true;send('confirmed',value);panel.hidden=true;status.textContent='Return to Word Adventure to check your letters.';
+ });
+ window.addEventListener('pagehide',function(){if(active)stop('Cancelled');});
+ setInterval(function(){if(peer.closed){if(active)stop('Cancelled');panel.hidden=true;status.textContent='Session closed. Return to Word Adventure.';window.close();}},800);
+ send('ready');
+ setTimeout(function(){if(!connected)status.textContent='Connection failed. Return to Word Adventure and try again.';},10000);
 })();
 </script></html>
 
