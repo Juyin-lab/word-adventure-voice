@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- Word Adventure Voice Engine V2.9.3 | SP-12J2 | 2026-12-15 | independent local capture diagnostic -->
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice Engine V2.9.3</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#23364a;font:16px system-ui;padding:16px}main{max-width:1100px;margin:auto}section{background:white;border:1px solid #dce3eb;border-radius:12px;padding:16px;margin:12px 0}h1,h2{margin:0 0 12px}h2{font-size:18px}button,input,select{font:inherit;min-height:44px;padding:8px 14px;border:1px solid #b9c9db;border-radius:8px;background:white;color:#245b91}button:disabled{opacity:.5}button.primary{background:#286cac;color:white}progress{width:100%;accent-color:#359468}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:12px;font:13px monospace}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#state{font-size:22px;font-weight:600}#segments{display:flex;gap:8px;flex-wrap:wrap}.group{display:inline-flex;gap:6px;flex-wrap:wrap}.seg.preview{background:#fff4df;border-color:#d5ae65;color:#956411}.seg.unknown{background:#fff4df;border-color:#d5ae65}.seg{padding:10px;border:1px solid #a9c5e1;border-radius:8px;background:#edf5ff}small{color:#556575}.keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:8px 0}.keys button{padding:4px;min-height:44px}.choice{min-width:42px;padding:6px}.choice.selected{outline:2px solid #286cac;background:#dbeafe}.notice{color:#895c18} [hidden]{display:none!important} @media(max-width:700px){body{padding:8px}section{padding:12px;margin:8px 0}h1{font-size:21px}.keys{grid-template-columns:repeat(7,minmax(0,1fr))}#answer{min-width:0;max-width:100%}}@media(pointer:coarse){button,input,select{font-size:16px;touch-action:manipulation}.choice{min-width:44px;min-height:44px}}</style><main><h1>Word Adventure · Voice Engine V2.9.3</h1><small>SP-12J2 — Independent capture / speech activity diagnostic. Vosk local recognition experiment. Live preview + safe Done flush + answer review; no automatic scoring.</small><section><h2>0. Device readiness / Local model</h2><p id="device" role="status"></p><button id="load">Load model</button> <span id="modelState">Not loaded</span> <button id="offlinePrepare" disabled>Prepare offline</button> <span id="offlineState" role="status">Checking cache…</span><p><small>Local assets required: vosk.js and model.tar.gz. No cloud fallback. Model preloads automatically. Prepare offline saves the page, engine and model on this device; verify offline reload separately. Safari may evict cached files. For iPad use a trusted HTTPS address on the same private Wi-Fi.</small></p></section><section><h2>1. Microphone / 持續收音</h2><div class="row"><button id="start" class="primary" disabled>Start listening</button><button id="done" disabled>Done</button><button id="cancel" disabled>Cancel</button><label>Recognition mode <select id="mode"><option value="hybrid" selected>Smart Hybrid (provisional repeats)</option><option value="acoustic">Acoustic context lab (same PCM)</option><option value="lab">Audio comparison lab (same PCM)</option><option value="live">Live A–Z + unknown</option><option value="grammar">Segment only (V1.7)</option><option value="general">General (V1.5)</option><option value="compare">Compare both</option></select></label><label>Detection threshold <input id="threshold" type="number" min="0.002" max="0.2" step="0.002" value="0.018" style="width:95px"></label><label><input type="checkbox" id="adaptive" checked> Adaptive</label></div><p id="state">Ready to start</p><progress id="meter" max="100" value="0"></progress><p id="stats">No audio yet</p><small>Keep the page visible. Say A, wait 10 seconds, say P, wait 30 seconds, then say P L E. Spell naturally, slowly or quickly. Try a group of letters without a pause. Try A–Z, then non-letter sounds. Smart Hybrid uses 100 ms padding, retries unknown slices with 200 ms, and compares additional shallow valleys when available. V2.9.3 also checks up to two local boundaries with two padding settings; uncertain additions remain manual candidates. Ordinary speech warning is experimental; no letters are automatically deleted. Context lab compares three decoders, original slices, silence padding (100/200/300 ms per side), and 35 ms boundary variations; diagnostic only, no automatic replacement. Long segments use original slices only. Times are relative to buffered PCM, not microphone onset. Try O O, O O O, B O K, B O O K with natural pauses.</small></section><section><h2>2. Detected speech segments / 發聲區段</h2><div id="segments"></div><div id="live" class="row" aria-live="polite"></div><small>Amber live preview may change; only finalized segments are retained. Smart Hybrid may show independently decoded repeated letters in amber after a speech segment ends. Confirm or restore the original; no automatic scoring. Choose a candidate only if it matches what you said.</small><div class="row"><button id="edit" disabled>Edit letters</button><input id="answer" aria-label="Confirmed spelling" placeholder="Review spelling" disabled><button id="confirm" disabled>Confirm letters</button></div><div id="keyboard" hidden><div id="choices" class="row"></div><div id="keys" class="keys"></div><div class="row"><button id="insert">Insert letter</button><button id="delete">Delete letter</button><button id="restore">Restore heard letters</button><button id="repeatLetter" class="primary">Say selected letter again</button></div></div><div id="retryChoice" class="row" hidden></div><div id="alternatives" class="row"></div><p id="uncertain" class="notice"></p><p id="review"><small>Review the letters before using this result. A word or background noise may still be mistaken for a letter.</small></p><p><small>One tile per recognized letter; ? means unknown. Amber in Compare mode means the two decoders disagree. All results require review; no automatic scoring. Audio stays in memory, not saved or uploaded.</small></p></section><section><h2>3. Diagnostic report</h2><div class="row"><button id="copy">Copy report</button><button id="clear">Clear report</button></div><pre id="log"></pre></section></main><script src="vosk.js"></script><script>
+<!-- Word Adventure Voice Engine V2.9.4 | SP-12J2 | 2026-12-15 | independent local capture diagnostic -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice Engine V2.9.4</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#23364a;font:16px system-ui;padding:16px}main{max-width:1100px;margin:auto}section{background:white;border:1px solid #dce3eb;border-radius:12px;padding:16px;margin:12px 0}h1,h2{margin:0 0 12px}h2{font-size:18px}button,input,select{font:inherit;min-height:44px;padding:8px 14px;border:1px solid #b9c9db;border-radius:8px;background:white;color:#245b91}button:disabled{opacity:.5}button.primary{background:#286cac;color:white}progress{width:100%;accent-color:#359468}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:12px;font:13px monospace}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#state{font-size:22px;font-weight:600}#segments{display:flex;gap:8px;flex-wrap:wrap}.group{display:inline-flex;gap:6px;flex-wrap:wrap}.seg.preview{background:#fff4df;border-color:#d5ae65;color:#956411}.seg.unknown{background:#fff4df;border-color:#d5ae65}.seg{padding:10px;border:1px solid #a9c5e1;border-radius:8px;background:#edf5ff}small{color:#556575}.keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:8px 0}.keys button{padding:4px;min-height:44px}.choice{min-width:42px;padding:6px}.choice.selected{outline:2px solid #286cac;background:#dbeafe}.notice{color:#895c18} [hidden]{display:none!important} @media(max-width:700px){body{padding:8px}section{padding:12px;margin:8px 0}h1{font-size:21px}.keys{grid-template-columns:repeat(7,minmax(0,1fr))}#answer{min-width:0;max-width:100%}}@media(pointer:coarse){button,input,select{font-size:16px;touch-action:manipulation}.choice{min-width:44px;min-height:44px}}</style><main><h1>Word Adventure · Voice Engine V2.9.4</h1><small>SP-12J2 — Independent capture / speech activity diagnostic. Vosk local recognition experiment. Live preview + safe Done flush + answer review; no automatic scoring.</small><section><h2>0. Device readiness / Local model</h2><p id="device" role="status"></p><button id="load">Load model</button> <span id="modelState">Not loaded</span> <button id="offlinePrepare" disabled>Prepare offline</button> <span id="offlineState" role="status">Checking cache…</span><p><small>Local assets required: vosk.js and model.tar.gz. No cloud fallback. Model preloads automatically. Prepare offline saves the page, engine and model on this device; verify offline reload separately. Safari may evict cached files. For iPad use a trusted HTTPS address on the same private Wi-Fi.</small></p></section><section><h2>1. Microphone / 持續收音</h2><div class="row"><button id="start" class="primary" disabled>Start listening</button><button id="done" disabled>Done</button><button id="cancel" disabled>Cancel</button><label>Recognition mode <select id="mode"><option value="hybrid" selected>Smart Hybrid (provisional repeats)</option><option value="acoustic">Acoustic context lab (same PCM)</option><option value="lab">Audio comparison lab (same PCM)</option><option value="live">Live A–Z + unknown</option><option value="grammar">Segment only (V1.7)</option><option value="general">General (V1.5)</option><option value="compare">Compare both</option></select></label><label>Detection threshold <input id="threshold" type="number" min="0.002" max="0.2" step="0.002" value="0.018" style="width:95px"></label><label><input type="checkbox" id="adaptive" checked> Adaptive</label></div><p id="state">Ready to start</p><progress id="meter" max="100" value="0"></progress><p id="stats">No audio yet</p><small>Keep the page visible. Say A, wait 10 seconds, say P, wait 30 seconds, then say P L E. Spell naturally, slowly or quickly. Try a group of letters without a pause. Try A–Z, then non-letter sounds. Smart Hybrid uses 100 ms padding, retries unknown slices with 200 ms, and compares additional shallow valleys when available. V2.9.4 also checks up to two local boundaries with two padding settings; uncertain additions remain manual candidates. Ordinary speech warning is experimental; no letters are automatically deleted. Context lab compares three decoders, original slices, silence padding (100/200/300 ms per side), and 35 ms boundary variations; diagnostic only, no automatic replacement. Long segments use original slices only. Times are relative to buffered PCM, not microphone onset. Try O O, O O O, B O K, B O O K with natural pauses.</small></section><section><h2>2. Detected speech segments / 發聲區段</h2><div id="segments"></div><div id="live" class="row" aria-live="polite"></div><small>Amber live preview may change; only finalized segments are retained. Smart Hybrid may show independently decoded repeated letters in amber after a speech segment ends. Confirm or restore the original; no automatic scoring. Choose a candidate only if it matches what you said.</small><div class="row"><button id="edit" disabled>Edit letters</button><input id="answer" aria-label="Confirmed spelling" placeholder="Review spelling" disabled><button id="confirm" disabled>Confirm letters</button></div><div id="keyboard" hidden><div id="choices" class="row"></div><div id="keys" class="keys"></div><div class="row"><button id="insert">Insert letter</button><button id="delete">Delete letter</button><button id="restore">Restore heard letters</button><button id="repeatLetter" class="primary">Say selected letter again</button></div></div><div id="retryChoice" class="row" hidden></div><div id="alternatives" class="row"></div><p id="uncertain" class="notice"></p><p id="review"><small>Review the letters before using this result. A word or background noise may still be mistaken for a letter.</small></p><p><small>One tile per recognized letter; ? means unknown. Amber in Compare mode means the two decoders disagree. All results require review; no automatic scoring. Audio stays in memory, not saved or uploaded.</small></p></section><section><h2>3. Diagnostic report</h2><div class="row"><button id="copy">Copy report</button><button id="clear">Clear report</button></div><pre id="log"></pre></section></main><script src="vosk.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);let active=null, generation=0;const logs=[];
 function log(s){logs.push(new Date().toISOString()+' '+s);$('log').textContent=logs.join('\n');}
@@ -18,7 +18,7 @@ function closePreview(x){if(x.preview){const r=x.preview;x.preview=null;try{r.re
 function openPreview(x){closePreview(x);if(x.mode!=='hybrid'&&x.mode!=='live'&&x.mode!=='lab'&&x.mode!=='acoustic')return;try{const r=new model.KaldiRecognizer(x.ctx.sampleRate,grammar);x.preview=r;let prefix=[],last='', proposed='', hits=0;const started=performance.now();function show(raw,final=false){if(active!==x||x.preview!==r)return;const seq=prefix.concat(raw.trim()?letters(raw):[]);const key=seq.join(' ');if(key===last){proposed='';hits=0;return;}if(!final){if(!key)return;if(key===proposed)hits++;else{proposed=key;hits=1;}if(hits<2&&!(key.startsWith(last+' ')||(last===''&&performance.now()-started>=500)))return;}proposed='';hits=0;last=key;renderLetters($('live'),seq);for(const tile of $('live').children)tile.classList.add('preview');log('Live preview | letters='+key+' | elapsed='+Math.round(performance.now()-started)+' ms');}r.on('partialresult',msg=>{const raw=msg.result&&msg.result.partial;show(String(raw||''));});r.on('result',msg=>{const raw=msg.result&&msg.result.text;if(raw)prefix=prefix.concat(letters(raw));show('',true);});}catch(e){closePreview(x);log('Preview unavailable; segment fallback: '+e);}}
 function feedPreview(x,pcm){if(!x.preview)return;try{const buf=new AudioBuffer({length:pcm.length,numberOfChannels:1,sampleRate:x.ctx.sampleRate});buf.copyToChannel(pcm,0);x.preview.acceptWaveform(buf);}catch(e){closePreview(x);log('Preview error; segment fallback: '+e);}}
 
-// V2.9.3 | 2026-12-15 | Model loader
+// V2.9.4 | 2026-12-15 | Model loader
 let loadingModel = false;
 
 async function loadModel() {
@@ -235,7 +235,7 @@ async function hybridAudio(m,rate,g,raw,relaxed=false,evidence=null){
  if(alt===base||!validSeq(alt))return '';
  log('Hybrid candidate #'+m.id+' | original='+base+' | alternative='+alt+' | manual choice only');return alt;
 }
-// V2.9.3: bounded local refinement; never use expected spelling.
+// V2.9.4: bounded local refinement; never use expected spelling.
 function localRepeatCuts(pcm,rate){
  const a=acousticCuts(pcm,rate,true), out=a.cuts.slice();
  const env=a.env, hop=a.hop;
@@ -314,11 +314,114 @@ function controls(on){$('start').disabled=on||!model||pending>0;$('done').disabl
 function requestDone(){const x=active;if(!x||x.finishing)return;if(!x.node){stop('Cancelled before ready');return;}x.finishing=true;$('done').disabled=true;$('state').textContent='Finishing recognition…';clearTimeout(x.limit);x.flushTimer=setTimeout(()=>{if(active===x)stop('Flush timeout — retry');},3000);x.node.port.postMessage({type:'flush'});log('Done requested | flushing active audio');}
 function stop(reason){const x=active;reviewReady=reason==='Done';if(reason!=='Done')generation++;active=null;controls(false);$('meter').value=0;$('state').textContent=reason;if(!x)return;closePreview(x);clearTimeout(x.limit);clearTimeout(x.flushTimer);if(x.node){x.node.port.onmessage=null;x.node.disconnect();}if(x.source)x.source.disconnect();if(x.stream)x.stream.getTracks().forEach(t=>t.stop());if(x.ctx)x.ctx.close().catch(()=>{});if(Number.isFinite(x.minThreshold))log('Threshold range | min='+x.minThreshold.toFixed(5)+' | max='+x.maxThreshold.toFixed(5));log('Stopped: '+reason+' | captured audio seconds='+x.last.toFixed(2)+' | completed segments='+x.count+' | wall seconds='+((performance.now()-x.start)/1000).toFixed(2));if(reviewReady){$('state').textContent='Finishing recognition…';if(!pending)enableReview();}else if(retry){restoredAfterCancel=pending>0;restoreRetry('','Retry cancelled or interrupted. Original answer kept.');}}
 async function start(){if(active||!model||pending)return;const g=++generation;const x={start:performance.now(),last:0,count:0,speaking:false,mode:retry?'hybrid':$('mode').value};active=x;clearRetryOffer();reviewReady=false;reviewed=false;emptyCount=0;originalLetters='';selected=0;hybridGroups=[];nonLetterCount=0;lastEdit='';$('alternatives').textContent='';$('keyboard').hidden=true;$('uncertain').textContent='';$('answer').value='';$('answer').disabled=$('edit').disabled=$('confirm').disabled=true;controls(true);$('segments').textContent='';$('state').textContent=retry?'Opening microphone for one letter…':'Opening microphone…';try{const AC=window.AudioContext||window.webkitAudioContext;if(!isSecureContext||!AC||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.AudioWorkletNode)throw Error('Secure microphone / AudioWorklet unavailable. Use HTTPS or localhost.');x.ctx=new AC();x.ctx.addEventListener('statechange',()=>{log('AudioContext state | '+x.ctx.state);});await x.ctx.resume();if(g!==generation)return;const s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:false}});if(g!==generation){s.getTracks().forEach(t=>t.stop());return;}x.stream=s;const url=URL.createObjectURL(new Blob([processor],{type:'text/javascript'}));try{await x.ctx.audioWorklet.addModule(url);}finally{URL.revokeObjectURL(url);}if(g!==generation)return;const threshold=Number($('threshold').value);if(!Number.isFinite(threshold)||threshold<.002||threshold>.2)throw Error('Invalid threshold');x.source=x.ctx.createMediaStreamSource(s);x.node=new AudioWorkletNode(x.ctx,'voice-capture',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],processorOptions:{threshold,adaptive:$('adaptive').checked}});x.node.port.onmessage=e=>{if(active!==x)return;const m=e.data;if(m.type==='flushed'){x.last=m.t;log('Audio flush acknowledged');stop('Done');return;}if(m.type==='meter'){x.last=m.t;x.minThreshold=Math.min(x.minThreshold===undefined?Infinity:x.minThreshold,m.threshold);x.maxThreshold=Math.max(x.maxThreshold===undefined?0:x.maxThreshold,m.threshold);x.speaking=m.active;$('meter').value=Math.min(100,m.rms*400);$('stats').textContent='Captured '+m.t.toFixed(1)+' s · RMS '+m.rms.toFixed(4)+' · Threshold '+m.threshold.toFixed(4)+' · Segments '+x.count;if(!x.finishing)$('state').textContent=m.active?'Sound detected — listening':'Listening — take your time';}else if(m.type==='chunk'){feedPreview(x,m.pcm);}else if(m.type==='split'){log('Long segment finalized at safety boundary; review required');}else if(m.type==='onset'){x.speaking=true;openPreview(x);log('Sound onset at '+m.t.toFixed(3)+' s');}else if(m.type==='segment'){closePreview(x);x.count++;x.speaking=false;const tile=document.createElement('span');tile.className='group';const placeholder=document.createElement('span');placeholder.className='seg';placeholder.textContent='…';tile.appendChild(placeholder);enqueue(m,x.ctx.sampleRate,tile,g,x.mode);$('segments').appendChild(tile);log('Segment '+m.id+' | start='+m.start.toFixed(3)+' | end='+m.end.toFixed(3)+' | endpoint delay='+Math.round((m.detected-m.end)*1000)+' ms');}};x.node.onprocessorerror=()=>{if(active===x)stop('Audio processor error');};s.getTracks().forEach(t=>{t.onended=()=>{if(active===x)stop('Microphone disconnected');};t.onmute=()=>{if(active===x)log('Microphone temporarily muted');};t.onunmute=()=>{if(active===x)log('Microphone unmuted');};});x.source.connect(x.node);const mute=x.ctx.createGain();mute.gain.value=0;x.node.connect(mute).connect(x.ctx.destination);$('state').textContent='Listening — take your time';log('Capture ready | sampleRate='+x.ctx.sampleRate+' | threshold='+threshold+' | adaptive='+$('adaptive').checked+' | mode='+x.mode+' | startup='+Math.round(performance.now()-x.start)+' ms');x.limit=setTimeout(()=>{if(active===x){log('180-second safety limit — finalizing');requestDone();}},180000);}catch(e){if(active===x){log(String(e));stop('Capture failed');}}}
-$('start').onclick=start;$('done').onclick=requestDone;$('cancel').onclick=()=>{const wasRetry=!!retry;stop('Cancelled');if(!wasRetry)$('segments').textContent='';};$('clear').onclick=()=>{logs.length=0;$('log').textContent='';};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(logs.join('\n'));$('copy').textContent='Copied';}catch(e){log('Clipboard unavailable; select report manually');}};document.addEventListener('visibilitychange',()=>{if(document.hidden){if(active)stop('Page hidden');else{generation++;reviewReady=false;$('keyboard').hidden=true;$('edit').disabled=$('confirm').disabled=$('answer').disabled=true;}}});window.addEventListener('pagehide',()=>{if(active)stop('Page closed');});const capability={secure:isSecureContext,topLevel:self===top,microphone:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),audioContext:!!(window.AudioContext||window.webkitAudioContext),worklet:!!window.AudioWorkletNode,wasm:typeof WebAssembly==='object',online:navigator.onLine};$('device').textContent=Object.keys(capability).map(k=>k+': '+capability[k]).join(' · ');log('Device readiness | '+JSON.stringify(capability));log('Device detail | '+JSON.stringify({protocol:location.protocol,serviceWorker:'serviceWorker' in navigator,cacheStorage:'caches' in window,touchPoints:navigator.maxTouchPoints||0,viewport:innerWidth+'x'+innerHeight,orientation:innerWidth>innerHeight?'landscape':'portrait'}));window.addEventListener('orientationchange',()=>log('Orientation changed'));document.addEventListener('visibilitychange',()=>log('Visibility | '+document.visibilityState));window.addEventListener('offline',()=>log('Network offline'));window.addEventListener('online',()=>log('Network online'));log('V2.9.3 | secure='+isSecureContext+' | iframe='+(self!==top)+' | '+navigator.userAgent);
+$('start').onclick=start;$('done').onclick=requestDone;$('cancel').onclick=()=>{const wasRetry=!!retry;stop('Cancelled');if(!wasRetry)$('segments').textContent='';};$('clear').onclick=()=>{logs.length=0;$('log').textContent='';};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(logs.join('\n'));$('copy').textContent='Copied';}catch(e){log('Clipboard unavailable; select report manually');}};document.addEventListener('visibilitychange',()=>{if(document.hidden){if(active)stop('Page hidden');else{generation++;reviewReady=false;$('keyboard').hidden=true;$('edit').disabled=$('confirm').disabled=$('answer').disabled=true;}}});window.addEventListener('pagehide',()=>{if(active)stop('Page closed');});const capability={secure:isSecureContext,topLevel:self===top,microphone:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),audioContext:!!(window.AudioContext||window.webkitAudioContext),worklet:!!window.AudioWorkletNode,wasm:typeof WebAssembly==='object',online:navigator.onLine};$('device').textContent=Object.keys(capability).map(k=>k+': '+capability[k]).join(' · ');log('Device readiness | '+JSON.stringify(capability));log('Device detail | '+JSON.stringify({protocol:location.protocol,serviceWorker:'serviceWorker' in navigator,cacheStorage:'caches' in window,touchPoints:navigator.maxTouchPoints||0,viewport:innerWidth+'x'+innerHeight,orientation:innerWidth>innerHeight?'landscape':'portrait'}));window.addEventListener('orientationchange',()=>log('Orientation changed'));document.addEventListener('visibilitychange',()=>log('Visibility | '+document.visibilityState));window.addEventListener('offline',()=>log('Network offline'));window.addEventListener('online',()=>log('Network online'));log('V2.9.4 | secure='+isSecureContext+' | iframe='+(self!==top)+' | '+navigator.userAgent);
 
 let offlineWorker=null;
 function workerRequest(worker,type){return new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();reject(Error('Offline request timed out'));},180000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(e.data&&e.data.ok)resolve(e.data);else reject(Error(e.data&&e.data.error||'Cache request failed'));};try{worker.postMessage({type},[channel.port2]);}catch(e){clearTimeout(timer);channel.port1.close();reject(e);}});}
-async function initOffline(){if(!isSecureContext||!('serviceWorker' in navigator)||!('caches' in window)){ $('offlineState').textContent='Offline cache unavailable';return;}try{const registration=await navigator.serviceWorker.register('./wa-sw.js');const ready=await navigator.serviceWorker.ready;offlineWorker=ready.active||registration.active;if(!offlineWorker)throw Error('Worker not active');const state=await workerRequest(offlineWorker,'status');$('offlineState').textContent=state.complete?'Offline files ready — test reload':'Offline files not prepared';$('offlinePrepare').disabled=false;log('Offline cache | complete='+state.complete+' | controlled='+!!navigator.serviceWorker.controller);}catch(e){$('offlineState').textContent='Offline setup unavailable';log('Offline setup error | '+e);}}
-$('offlinePrepare').onclick=async()=>{if(!offlineWorker||active||pending)return;$('offlinePrepare').disabled=true;$('offlineState').textContent='Saving offline files…';try{const result=await workerRequest(offlineWorker,'prepare');$('offlineState').textContent=result.complete?'Offline files ready — test reload':'Offline files incomplete';log('Offline preparation | complete='+result.complete+' | controlled='+!!navigator.serviceWorker.controller);}catch(e){$('offlineState').textContent='Cache failed — retry online';log('Offline preparation error | '+e);}finally{$('offlinePrepare').disabled=false;}};
+
+async function getOfflineController() {
+    const service = navigator.serviceWorker;
+
+    await service.register('./wa-sw.js', {
+        updateViaCache: 'none'
+    });
+
+    await service.ready;
+
+    for (let i = 0; i < 40; i++) {
+        const controller = service.controller;
+
+        if (controller) {
+            const info = await workerRequest(
+                controller, 'status'
+            );
+
+            if (info.version === 'V2.9.4') {
+                return controller;
+            }
+        }
+
+        await new Promise(resolve => {
+            setTimeout(resolve, 500);
+        });
+    }
+
+    throw Error(
+        'V2.9.4 worker not controlling page. Reload online.'
+    );
+}
+
+function showOfflineStatus(info) {
+    const controlled =
+        navigator.serviceWorker.controller === offlineWorker;
+
+    const ready = info.complete &&
+        controlled &&
+        info.version === 'V2.9.4';
+
+    $('offlineState').textContent = ready ?
+        'Offline ready - controlled + 3/3 verified' :
+        'Offline files not ready';
+
+    log('Offline status | ' + JSON.stringify(info) +
+        ' | controlled=' + controlled);
+}
+
+async function initOffline() {
+    $('offlinePrepare').disabled = true;
+
+    if (!isSecureContext ||
+        !('serviceWorker' in navigator) ||
+        !('caches' in window)) {
+        $('offlineState').textContent =
+            'Offline cache unavailable';
+        return;
+    }
+
+    try {
+        offlineWorker = await getOfflineController();
+
+        const info = await workerRequest(
+            offlineWorker, 'status'
+        );
+
+        showOfflineStatus(info);
+        $('offlinePrepare').disabled = false;
+
+    } catch (error) {
+        $('offlineState').textContent =
+            'Offline setup unavailable - reload online';
+
+        log('Offline setup error | ' + error);
+    }
+}
+
+$('offlinePrepare').onclick = async () => {
+    if (!offlineWorker || active || pending) return;
+
+    $('offlinePrepare').disabled = true;
+    $('offlineState').textContent =
+        'Preparing and verifying offline files...';
+
+    try {
+        offlineWorker = await getOfflineController();
+
+        const info = await workerRequest(
+            offlineWorker, 'prepare'
+        );
+
+        showOfflineStatus(info);
+
+    } catch (error) {
+        $('offlineState').textContent =
+            'Offline preparation failed';
+
+        log('Offline preparation error | ' + error);
+
+    } finally {
+        $('offlinePrepare').disabled = false;
+    }
+};
+
 initOffline();loadModel();
 </script></html>
