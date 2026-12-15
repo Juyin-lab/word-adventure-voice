@@ -1,6 +1,6 @@
-// Word Adventure V2.9.2 SP-12J2 | 2026-12-15 | private offline assets only
+// Word Adventure V2.9.3 SP-13B | 2026-12-15 | private offline assets only
 'use strict';
-const CACHE='wa-voice-v2.9.2-sp12j2';
+const CACHE='wa-voice-v2.9.3-sp13b';
 const urls=['index.html','vosk.js','model.tar.gz'].map(x=>new URL(x,self.registration.scope).href);
 let preparing=null;
 async function status(){const c=await caches.open(CACHE);const entries=await Promise.all(urls.map(u=>c.match(u)));return entries.every(r=>r&&r.ok);}
